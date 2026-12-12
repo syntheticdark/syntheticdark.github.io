@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vineyard Take Away — Wellington, Telford</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            crimson: {
+              800: '#991B1B',
+              900: '#7F1D1D',
+              950: '#450A0A',
+            },
+            parchment: {
+              50: '#FFFDF9',
+              100: '#FDF8EE',
+              200: '#F7ECD7',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar for category pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.22s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-parchment-100 text-stone-800 antialiased selection:bg-crimson-800 selection:text-amber-100">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-stone-900 text-amber-50 px-4 py-3 rounded-xl shadow-2xl border border-amber-500/30 flex items-center gap-2.5 text-sm font-medium">
+      <span id="toast-icon" class="text-base">✅</span>
+      <span id="toast-message">Item added to order</span>
+    </div>
+  </div>
+
+  <!-- Top Restaurant Banner -->
+  <header class="bg-gradient-to-r from-crimson-900 via-crimson-800 to-crimson-900 text-amber-50 border-b-4 border-amber-500 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-5 sm:py-7">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <!-- Decorative Lantern SVG -->
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-8 h-8 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11 2h2v2.07c3.39.49 6 3.39 6 6.93v2c0 3.54-2.61 6.44-6 6.93V22h-2v-2.07c-3.39-.49-6-3.39-6-6.93v-2c0-3.54 2.61-6.44 6-6.93V2zm0 4.08C8.72 6.53 7 8.56 7 11v2c0 2.44 1.72 4.47 4 4.92V6.08zm2 0v11.84c2.28-.45 4-2.48 4-4.92v-2c0-2.44-1.72-4.47-4-4.92z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-amber-200">
+                Vineyard Take Away
+              </h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-400 text-crimson-950">
+                Telephone Orders Welcome
+              </span>
+            </div>
+            <p class="text-amber-100/90 text-xs sm:text-sm mt-1">
+              2A Vineyard Road, Wellington, Telford, TF1 1HA
+            </p>
+          </div>
+        </div>
+
+        <!-- Contact & Hours Pill -->
+        <div class="flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-end gap-1.5 text-xs sm:text-sm bg-crimson-950/50 px-4 py-2.5 rounded-xl border border-amber-400/25">
+          <a href="tel:01952254858" class="inline-flex items-center gap-1.5 font-bold text-amber-300 hover:text-amber-200 text-base sm:text-lg transition">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            01952 254 858
+          </a>
+          <div class="text-amber-100/85 text-xs">
+            Open 6 Days: <strong class="text-white">4:30pm – 10:00pm</strong> &bull; <span class="text-amber-300 font-semibold">Closed Tuesday</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PERSISTENT TOP ORDER CART SECTION -->
+  <section id="order-cart-section" aria-label="Your Telephone Order List" class="sticky top-0 z-40 bg-parchment-50/95 backdrop-blur-md border-b-2 border-amber-300 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-amber-200/80">
+        <div class="flex items-center gap-2.5">
+          <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-crimson-800 text-amber-100 font-bold text-sm shadow-sm">
+            🛒
+          </span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-crimson-900 leading-tight flex items-center gap-2">
+              Your Order List
+              <span id="cart-total-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-200 text-crimson-900">
+                0 items
+              </span>
+            </h2>
+            <p class="text-[11px] sm:text-xs text-stone-500">Build your numbered list below, then copy or call 01952 254 858 to order</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="toggle-cart-btn"
+            onclick="toggleCartCollapse()"
+            class="px-3 py-2 rounded-lg text-xs font-semibold bg-amber-100 hover:bg-amber-200 text-stone-800 border border-amber-300 transition cursor-pointer"
+            title="Collapse or expand cart list"
+          >
+            Hide List
+          </button>
+          <button
+            id="copy-order-btn"
+            onclick="copyOrderToClipboard()"
+            disabled
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-crimson-800 hover:bg-crimson-900 disabled:bg-stone-300 disabled:text-stone-500 disabled:cursor-not-allowed text-white shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+            </svg>
+            Copy Order
+          </button>
+          <button
+            id="clear-cart-btn"
+            onclick="clearCart()"
+            disabled
+            class="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-stone-100 hover:bg-red-100 hover:text-crimson-800 disabled:opacity-40 disabled:pointer-events-none text-stone-700 border border-stone-300 transition cursor-pointer"
+          >
+            Clear Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Cart Items List Container -->
+      <div id="cart-body" class="pt-2.5 max-h-52 sm:max-h-60 overflow-y-auto pr-1">
+        <div id="cart-empty-state" class="py-3 text-center text-xs sm:text-sm text-stone-500 bg-amber-50/70 rounded-xl border border-dashed border-amber-300">
+          Your order list is currently empty. Tap <strong class="text-crimson-800">+ Add to Cart</strong> on any dish below to build your order.
+        </div>
+        <ul id="cart-items-list" class="hidden divide-y divide-amber-200/70 bg-white rounded-xl border border-amber-200 shadow-inner">
+          <!-- Dynamically populated cart rows -->
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search, Legend & Category Navigation Bar -->
+  <div class="bg-parchment-200/70 border-b border-amber-300/70">
+    <div class="max-w-6xl mx-auto px-4 py-4 space-y-3">
+      <!-- Search & Dietary Legend Row -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="relative flex-1 max-w-xl">
+          <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="menu-search"
+            oninput="handleSearch()"
+            placeholder="Search by dish name, ingredient, or number (e.g. 112, Duck, V6, Satay)..."
+            class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-parchment-50 border border-amber-300 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-crimson-800 focus:border-crimson-800 shadow-sm"
+          />
+          <button
+            id="clear-search-btn"
+            onclick="clearSearch()"
+            class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-stone-400 hover:text-stone-700 cursor-pointer"
+            aria-label="Clear search"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Legend & Dietary Filter Toggles -->
+        <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-parchment-50 border border-amber-300 text-stone-700">
+            <span>🥜</span> = Contains Nuts
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-parchment-50 border border-amber-300 text-stone-700">
+            <span>🌶️</span> = Hot &amp; Spicy
+          </span>
+          <span id="search-count-label" class="text-stone-600 font-semibold ml-1"></span>
+        </div>
+      </div>
+
+      <!-- Category Quick-Jump Navigation Pills -->
+      <nav aria-label="Menu Categories" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+        <div id="category-pills" class="flex items-center gap-2">
+          <!-- Populated dynamically from MENU_DATA -->
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Menu Content -->
+  <main id="menu-container" class="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-10">
+    <!-- Sections rendered dynamically via JS -->
+  </main>
+
+  <!-- Empty Search State -->
+  <div id="no-results-box" class="hidden max-w-xl mx-auto px-4 py-14 text-center">
+    <div class="bg-parchment-50 rounded-2xl border border-amber-300 p-8 shadow-sm">
+      <div class="text-4xl mb-3">🍜</div>
+      <h3 class="text-lg font-bold text-crimson-900">No matching dishes found</h3>
+      <p class="text-sm text-stone-600 mt-1">Try searching for another dish name, ingredient, or item number.</p>
+      <button onclick="clearSearch()" class="mt-4 px-4 py-2 rounded-xl bg-crimson-800 text-white text-sm font-semibold hover:bg-crimson-900 transition cursor-pointer">
+        Show Full Menu
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer & Allergy Advice Notice -->
+  <footer class="bg-crimson-950 text-amber-100/90 border-t-4 border-amber-500 mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-8 sm:py-10 space-y-6">
+      <!-- Allergy & GM Food Box -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-parchment-50 text-stone-800 rounded-2xl p-5 border-2 border-crimson-800 shadow-md">
+          <h3 class="text-crimson-800 font-extrabold text-sm sm:text-base uppercase tracking-wide flex items-center gap-2">
+            <span>⚠️</span> Allergy Advice
+          </h3>
+          <p class="text-xs sm:text-sm font-semibold text-stone-700 mt-1.5">
+            Most of our dishes contain GARLIC, SOYA, GLUTEN, COOKING WINE &amp; SESAME OIL.
+          </p>
+          <p class="text-xs text-stone-600 mt-1">
+            Some of our dishes may contain these 14 allergens:
+            <span class="font-medium text-stone-800">Cereals containing Gluten, Peanuts, Nuts, Milk, Soya, Mustard, Lupin, Eggs, Fish, Crustaceans, Molluscs, Sesame Seeds, Celery, Sulphur Dioxide.</span>
+          </p>
+          <p class="text-xs font-bold text-crimson-800 mt-2">
+            If you have any allergies to these products please inform us before ordering. We will do our best to advise you.
+          </p>
+        </div>
+
+        <div class="bg-parchment-50 text-stone-800 rounded-2xl p-5 border-2 border-amber-500 shadow-md flex flex-col justify-between">
+          <div>
+            <h3 class="text-stone-900 font-extrabold text-sm sm:text-base uppercase tracking-wide">
+              Genetically Modified Food Notice
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-700 mt-2 leading-relaxed">
+              We try as much as possible to use GM-free material in our cooking. However, we use hundreds of different ingredients, some of which may be GM without our knowledge. We would assure all our customers that all our dishes are wholesome and expertly prepared.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
+            <span>🥜 = Contains Nuts</span>
+            <span>🌶️ = Hot &amp; Spicy</span>
+            <span>Photos for illustration purposes only</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Restaurant Details -->
+      <div class="pt-4 border-t border-amber-400/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-amber-200/80">
+        <div>
+          <strong class="text-amber-300 font-serif text-base">Vineyard Take Away</strong> &bull; 2A Vineyard Road, Wellington, Telford, TF1 1HA
+        </div>
+        <div>
+          Tel: <a href="tel:01952254858" class="font-bold text-amber-300 underline hover:text-white">01952 254 858</a> &bull; Open 4:30pm–10:00pm (Closed Tuesday)
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Complete structured menu data transcribed accurately from Vineyard Take Away menu.
+     * Strictly NO prices included.
+     */
+    const MENU_DATA = [
+      {
+        id: 'set-meals',
+        title: 'Set Meals',
+        subtitle: 'Complete multi-course meals prepared for individuals, couples & families',
+        items: [
+          {
+            code: 'A',
+            name: 'FOR ONE PERSON',
+            description: 'Pancake Roll • Sweet & Sour Pork (Cantonese Style) • Fried Chicken with White Mushrooms • Egg Fried Rice',
+            nuts: false,
+            spicy: false
+          },
+          {
+            code: 'B',
+            name: 'FOR TWO PEOPLE',
+            description: 'Sesame Seed Prawn Toast • Sweet & Sour Pork (Cantonese Style) • Fried Beef with Green Pepper in Black Bean Sauce • Szechuan Chicken 🌶️ • Egg Fried Rice',
+            nuts: false,
+            spicy: true
+          },
+          {
+            code: 'C',
+            name: 'FOR THREE PEOPLE',
+            description: 'Barbecued Spare Ribs • Sweet & Sour Chicken (Cantonese Style) • Beef with Green Pepper in Black Bean Sauce • King Prawns with Mushrooms • Roast Pork with Satay Sauce 🥜🌶️ • Young Chow Fried Rice',
+            nuts: true,
+            spicy: true
+          },
+          {
+            code: 'D',
+            name: 'FOR FOUR PEOPLE',
+            description: 'Pork Yuk Sung • Mini Spring Rolls • Sweet & Sour Chicken (Cantonese Style) • Gung Po Roast Pork 🥜 • Beef with Green Pepper in Black Bean Sauce • Szechuan King Prawns 🌶️ • Crispy Duckling with Plum Sauce • Young Chow Fried Rice (2)',
+            nuts: true,
+            spicy: true
+          },
+          {
+            code: 'VEG A',
+            name: 'VEGETARIAN SET MEAL FOR ONE',
+            description: 'Crispy Spring Roll • Fried Mushrooms with Black Bean Sauce • Gung Po Vegetables 🥜 • Egg Fried Rice',
+            nuts: true,
+            spicy: false
+          },
+          {
+            code: 'VEG B',
+            name: 'VEGETARIAN SET MEAL FOR TWO',
+            description: 'Vegetarian Yuk Sung • Fried Mushrooms with Black Bean Sauce • Szechuan Vegetables 🌶️ • Fried Mixed Vegetables with Cashew Nuts 🥜 • Vegetarian Fried Rice',
+            nuts: true,
+            spicy: true
+          }
+        ]
+      },
+      {
+        id: 'starters',
+        title: 'Starters',
+        subtitle: 'Appetisers, ribs, skewers, spring rolls & crispy duck',
+        items: [
+          { code: '1', name: 'Pork Yuk Sung (For Two People)', description: 'Served as a Starter, a miraculous mixture of finely chopped Pork fried together with crunchy Vegetables & gentle flavouring. Mixed with crispy Chinese Vermicelli & served hot on little beds of crispiest pale Green Lettuce', nuts: false, spicy: false },
+          { code: '2', name: 'Chicken Yuk Sung (For Two People)', description: '', nuts: false, spicy: false },
+          { code: '3', name: 'Aromatic Crispy Duck (1/2 or 1/4)', description: 'Served with Pancakes, Cucumber, Spring Onion & Hoi Sin Sauce', nuts: false, spicy: false },
+          { code: '4', name: 'Crispy Mongolian Lamb', description: 'Served with Sweet Plum Sauce & Iceberg Lettuce', nuts: false, spicy: false },
+          { code: '5', name: 'Assorted Dim Sum Platter (For Two People)', description: 'Including Sesame Seed Prawn Toast, Pancake Rolls, Chicken on Skewers, Crispy Wun Tun & Spare Ribs served with Sweet & Sour Sauce', nuts: false, spicy: false },
+          { code: '6', name: 'Wafer Wrapped King Prawns (6 in a Portion)', description: '', nuts: false, spicy: false },
+          { code: '7', name: 'Crispy Wun Tun (12)', description: 'Little pastry packets of Minced Prawn Meat, deep fried & served with Sweet & Sour Sauce', nuts: false, spicy: false },
+          { code: '8', name: 'Seaweed', description: '', nuts: false, spicy: false },
+          { code: '9', name: 'Sesame Seed Prawn Toast (8)', description: '', nuts: false, spicy: false },
+          { code: '10', name: 'Stuffed Crab Claws (3)', description: 'With Sweet & Sour Sauce', nuts: false, spicy: false },
+          { code: '11', name: 'Deep Fried Chicken Wings (6)', description: '', nuts: false, spicy: false },
+          { code: '12', name: 'Fried Chicken Wings with Spicy Salt & Pepper (6)', description: '', nuts: false, spicy: true },
+          { code: '13', name: 'Pancake Roll (Single)', description: '', nuts: false, spicy: false },
+          { code: '14', name: 'Mini Spring Rolls (10)', description: '', nuts: false, spicy: false },
+          { code: '15', name: 'Barbecued Spare Ribs (in Sauce)', description: '', nuts: false, spicy: false },
+          { code: '16', name: 'Spare Ribs with Spicy Salt & Pepper', description: '', nuts: false, spicy: true },
+          { code: '17', name: 'Spare Ribs with Black Bean Sauce', description: '', nuts: false, spicy: false },
+          { code: '18', name: 'Satay King Prawns on Skewers (3)', description: '', nuts: true, spicy: true },
+          { code: '19', name: 'Satay Chicken on Skewers (4)', description: '', nuts: true, spicy: true },
+          { code: '20', name: 'Satay Beef on Skewers (4)', description: '', nuts: true, spicy: true }
+        ]
+      },
+      {
+        id: 'soups',
+        title: 'Soups',
+        subtitle: 'Freshly prepared traditional Chinese soups',
+        items: [
+          { code: '21', name: 'Crab Meat & Sweetcorn Soup', description: '', nuts: false, spicy: false },
+          { code: '22', name: 'Chicken & Sweetcorn Soup', description: '', nuts: false, spicy: false },
+          { code: '23', name: 'Chicken & Mushroom Soup', description: '', nuts: false, spicy: false },
+          { code: '24', name: 'Chicken & Noodle Soup', description: '', nuts: false, spicy: false },
+          { code: '25', name: 'Hot & Sour Soup', description: '', nuts: false, spicy: true },
+          { code: '26', name: 'Wun Tun Soup', description: '', nuts: false, spicy: false }
+        ]
+      },
+      {
+        id: 'specialities',
+        title: "Our Specialities – Chef's Suggestions",
+        subtitle: 'These are truly rare dishes for your taste',
+        items: [
+          { code: '27', name: 'Four Seasons', description: 'A savoury blend of King Prawns, Chinese Roast Pork & Barbecued Duck with Mushrooms, Bamboo Shoots, Water Chestnuts & a variety of Seasonal Vegetables', nuts: false, spicy: false },
+          { code: '28', name: 'Triple Crown', description: 'Chinese Roast Pork, King Prawns & Chicken all exquisitely flavoured with Mushrooms, Vegetables & Bamboo Shoots; this is the most rare & exciting dish', nuts: false, spicy: false },
+          { code: '29', name: 'Ho Yu Gai Po', description: 'It consists of tender Chicken Meat dipped in Thin Batter, fried to golden brown, then sauteed with Chinese Roast Pork, Mushrooms & Bamboo Shoots', nuts: false, spicy: false },
+          { code: '30', name: 'Oriental Stir Fry', description: 'It consists of Duck, Chicken & Pork fried with Bamboo Shoots, Beansprouts, Carrots, Chinese Mushrooms & Spring Onion', nuts: false, spicy: false },
+          { code: '31', name: 'King Red', description: 'Succulent saucy King Prawns marinated & stir fried with Garlic, Chilli & Wine Sauce', nuts: false, spicy: true },
+          { code: '32', name: 'Fried King Prawns with Garlic Sauce', description: '', nuts: false, spicy: false },
+          { code: '33', name: 'Fried King Prawns with Spicy Salt & Pepper', description: '', nuts: false, spicy: true },
+          { code: '34', name: 'Tan-Tan Chicken', description: 'Mixed Vegetables with King Prawns & Roast Pork, topped with tender Chicken Breast', nuts: false, spicy: false },
+          { code: '35', name: 'Fong Wong Chicken', description: 'Slices of White Chicken Meat mounded with Ham, then fried to golden brown & garnished with Mixed Chinese Vegetables', nuts: false, spicy: false }
+        ]
+      },
+      {
+        id: 'seafood',
+        title: 'Seafood Dishes',
+        subtitle: 'Succulent king prawns, fresh fish fillet & squid dishes',
+        items: [
+          { code: '36', name: 'Chi-Lo King Prawns', description: 'King Prawns cooked with Pineapple & Sweet Ginger in Fruity Sauce', nuts: false, spicy: false },
+          { code: '37', name: 'Fried King Prawns with Seasonal Vegetables', description: '', nuts: false, spicy: false },
+          { code: '38', name: 'Fried King Prawns with White Mushrooms', description: '', nuts: false, spicy: false },
+          { code: '39', name: 'Fried King Prawns with Fresh Tomatoes', description: '', nuts: false, spicy: false },
+          { code: '40', name: 'Fried King Prawns with Green Pepper in Black Bean Sauce', description: '', nuts: false, spicy: false },
+          { code: '41', name: 'Fried King Prawns with Cashew Nuts', description: '', nuts: true, spicy: false },
+          { code: '42', name: 'Fried King Prawns with Bamboo Shoots & Water Chestnuts', description: '', nuts: false, spicy: false },
+          { code: '43', name: 'Fried King Prawns with Oyster Sauce', description: '', nuts: false, spicy: false },
+          { code: '44', name: 'Fried King Prawns with Ginger & Spring Onion', description: '', nuts: false, spicy: false },
+          { code: '45', name: 'Gung Po King Prawns', description: 'King Prawns with chopped Peppers & Onions, mixed with Cashew Nuts, Water Chestnuts & Mushrooms in Savoury Flavour Sauce', nuts: true, spicy: false },
+          { code: '46', name: 'Szechuan King Prawns', description: '', nuts: false, spicy: true },
+          { code: '47', name: 'King Prawns with Satay Sauce', description: '', nuts: true, spicy: true },
+          { code: '48', name: 'Prawn Stuffed Mushrooms with Black Bean Sauce', description: '', nuts: false, spicy: false },
+          { code: '49', name: 'Fried Fish Fillet with Ginger & Spring Onion', description: '', nuts: false, spicy: false },
+          { code: '50', name: 'Fried Fish Fillet with Green Pepper in Black Bean Sauce', description: '', nuts: false, spicy: false },
+          { code: '51', name: 'Fried Squid with Green Pepper in Black Bean Sauce', description: '', nuts: false, spicy: false },
+          { code: '52', name: 'Fried Squid with Seasonal Vegetables', description: '', nuts: false, spicy: false },
+          { code: '53', name: 'Fried Squid with Spicy Salt & Pepper', description: '', nuts: false, spicy: true }
+        ]
+      },
+      {
+        id: 'chicken',
+        title: 'Chicken Dishes',
+        subtitle: 'Tender chicken breast & crispy shredded chicken favourites',
+        items: [
+          { code: '54', name: 'Quick Fried Shredded Chicken with Spicy Hot & Sweet Sauce', description: '', nuts: false, spicy: true },
+          { code: '55', name: 'Lemon Chicken', description: 'Fresh White Chicken Meat dipped in Egg, fried to golden brown, topped with Lemon Sauce', nuts: false, spicy: false },
+          { code: '56', name: 'Szechuan Chicken', description: '', nuts: false, spicy: true },
+          { code: '57', name: 'Gung Po Chicken', description: 'Chicken with chopped Peppers & Onions, mixed with Cashew Nuts, Water Chestnuts & Mushrooms in Savoury Flavour Sauce', nuts: true, spicy: false },
+          { code: '58', name: 'Fried Chicken Cantonese Style', description: '', nuts: false, spicy: false },
+          { code: '59', name: 'Fried Chicken with Cashew Nuts', description: '', nuts: true, spicy: false },
+          { code: '60', name: 'Chi-Lo Chicken', description: 'Sliced Fillet of Chicken stir fried with Pineapple & Sweet Ginger in Fruity Sauce', nuts: false, spicy: false },
+          { code: '61', name: 'Chicken with Garlic, Wine & Chilli', description: '', nuts: false, spicy: true },
+          { code: '62', name: 'Fried Chicken with Seasonal Vegetables', description: '', nuts: false, spicy: false },
+          { code: '63', name: 'Fried Chicken with White Mushrooms', description: '', nuts: false, spicy: false },
+          { code: '64', name: 'Fried Chicken with Fresh Tomatoes', description: '', nuts: false, spicy: false },
+          { code: '65', name: 'Fried Chicken with Green Pepper in Black Bean Sauce', description: '', nuts: false, spicy: false },
+          { code: '66', name: 'Fried Chicken with Oyster Sauce', description: '', nuts: false, spicy: false },
+          { code: '67', name: 'Fried Chicken with Pineapple', description: '', nuts: false, spicy: false },
+          { code: '68', name: 'Fried Chicken with Bamboo Shoots & Water Chestnuts', description: '', nuts: false, spicy: false },
+          { code: '69', name: 'Fried Chicken with Beansprouts', description: '', nuts: false, spicy: false },
+          { code: '70', name: 'Chicken with Satay Sauce', description: '', nuts: true, spicy: true },
+          { code: '71', name: 'Fried Chicken with Ginger & Spring Onion', description: '', nuts: false, spicy: false },
+          { code: '72', name: 'Salt & Pepper Chicken', description: '', nuts: false, spicy: true }
+        ]
+      },
+      {
+        id: 'duckling',
+        title: 'Duckling Dishes',
+        subtitle: 'Crispy & roasted duckling cooked in rich sauces',
+        items: [
+          { code: '73', name: 'Crispy Duck with Plum Sauce', description: '', nuts: false, spicy: false },
+          { code: '74', name: 'Crispy Duck with Orange Sauce', description: '', nuts: false, spicy: false },
+          { code: '75', name: 'Roast Duckling with Pineapple', description: '', nuts: false, spicy: false },
+          { code: '76', name: 'Roast Duckling with White Mushrooms', description: '', nuts: false, spicy: false },
+          { code: '77', name: 'Roast Duckling with Green Pepper in Black Bean Sauce', description: '', nuts: false, spicy: false },
+          { code: '78', name: 'Roast Duckling with Bamboo Shoots & Water Chestnuts', description: '', nuts: false, spicy: false },
+          { code: '79', name: 'Roast Duckling with Beansprouts', description: '', nuts: false, spicy: false },
+          { code: '80', name: 'Chi-Lo Duck', description: '', nuts: false, spicy: false },
+          { code: '81', name: 'Roast Duck with Satay Sauce', description: '', nuts: true, spicy: true },
+          { code: '82', name: 'Hong So Duck', description: 'Crispy Duck in Batter, served with Hoi Sin Sauce', nuts: false, spicy: false }
+        ]
+      },
+      {
+        id: 'beef',
+        title: 'Beef Dishes',
+        subtitle: 'Sliced fillet steak, crispy shredded beef & tender stir-fried beef',
+        items: [
+          { code: '83', name: 'Sliced Fillet Steak Cantonese Style', description: '', nuts: false, spicy: false },
+          { code: '84', name: 'Sliced Fillet Steak with Garlic, Wine & Chilli', description: '', nuts: false, spicy: true },
+          { code: '85', name: 'Sliced Fillet Steak with Black Pepper Sauce', description: '', nuts: false, spicy: true },
+          { code: '86', name: 'Sliced Fillet Steak with Green Pepper in Black Bean Sauce', description: '', nuts: false, spicy: false },
+          { code: '87', name: 'Gung Po Beef', description: 'Beef with chopped Peppers & Onions, mixed with Cashew Nuts, Water Chestnuts & Mushrooms in Savoury Flavour Sauce', nuts: true, spicy: false },
+          { code: '88', name: 'Szechuan Beef', description: 'Sliced tender Beef sauteed with Green Peppers, Bamboo Shoots & Hot Chillies, served with an exciting Hot & Spicy Sauce', nuts: false, spicy: true },
+          { code: '89', name: 'Quick Fried Shredded Beef with Spicy Hot & Sweet Sauce', description: '', nuts: false, spicy: true },
+          { code: '90', name: 'Fried Beef with Cashew Nuts', description: '', nuts: true, spicy: false },
+          { code: '91', name: 'Fried Beef with Satay Sauce', description: '', nuts: true, spicy: true },
+          { code: '92', name: 'Chi-Lo Beef', description: '', nuts: false, spicy: false },
+          { code: '93', name: 'Fried Beef with Seasonal Vegetables', description: '', nuts: false, spicy: false },
+          { code: '94', name: 'Fried Beef with White Mushrooms', description: '', nuts: false, spicy: false },
+          { code: '95', name: 'Fried Beef with Green Pepper in Black Bean Sauce', description: '', nuts: false, spicy: false },
+          { code: '96', name: 'Fried Beef with Oyster Sauce', description: '', nuts: false, spicy: false },
+          { code: '97', name: 'Fried Beef with Fresh Tomatoes', description: '', nuts: false, spicy: false },
+          { code: '98', name: 'Fried Beef with Bamboo Shoots & Water Chestnuts', description: '', nuts: false, spicy: false },
+          { code: '99', name: 'Fried Beef with Onions', description: '', nuts: false, spicy: false },
+          { code: '100', name: 'Fried Beef with Ginger & Spring Onion', description: '', nuts: false, spicy: false }
+        ]
+      },
+      {
+        id: 'pork',
+        title: 'Barbecued Pork Dishes',
+        subtitle: 'Chinese Char Siu roast pork stir-fries',
+        items: [
+          { code: '101', name: 'Roast Pork with White Mushrooms', description: '', nuts: false, spicy: false },
+          { code: '102', name: 'Roast Pork with Mixed Vegetables', description: '', nuts: false, spicy: false },
+          { code: '103', name: 'Roast Pork with Bamboo Shoots & Water Chestnuts', description: '', nuts: false, spicy: false },
+          { code: '104', name: 'Fried Pork with Pineapple', description: '', nuts: false, spicy: false },
+          { code: '105', name: 'Fried Pork with Cashew Nuts', description: '', nuts: true, spicy: false },
+          { code: '106', name: 'Chi-Lo Pork', description: '', nuts: false, spicy: false }
+        ]
+      },
+      {
+        id: 'chop-suey',
+        title: 'Chop Suey Dishes',
+        subtitle: 'Crisp beansprouts & vegetables in light savoury sauce',
+        items: [
+          { code: '107', name: 'Special Chop Suey', description: '', nuts: false, spicy: false },
+          { code: '108', name: 'Chicken Chop Suey', description: '', nuts: false, spicy: false },
+          { code: '109', name: 'Beef Chop Suey', description: '', nuts: false, spicy: false },
+          { code: '110', name: 'Roast Pork Chop Suey', description: '', nuts: false, spicy: false },
+          { code: '111', name: 'King Prawn Chop Suey', description: '', nuts: false, spicy: false }
+        ]
+      },
+      {
+        id: 'chow-mein',
+        title: 'Chow Mein Dishes (Soft Noodles)',
+        subtitle: 'Wok-fried soft noodles & Singapore rice vermicelli',
+        items: [
+          { code: '112', name: 'Singapore Chow Mein', description: 'Prawns, Barbecued Roast Pork & Green Pepper in a real spicy hot flavour', nuts: false, spicy: true },
+          { code: '113', name: 'Singapore Vermicelli (Rice Noodles)', description: '', nuts: false, spicy: true },
+          { code: '114', name: 'Special Chow Mein', description: '', nuts: false, spicy: false },
+          { code: '115', name: 'Mixed Meat Chow Mein (Dry)', description: '', nuts: false, spicy: false },
+          { code: '116', name: 'Beef Chow Mein', description: '', nuts: false, spicy: false },
+          { code: '117', name: 'Chicken Chow Mein', description: '', nuts: false, spicy: false },
+          { code: '118', name: 'Roast Pork Chow Mein', description: '', nuts: false, spicy: false },
+          { code: '119', name: 'King Prawn Chow Mein', description: '', nuts: false, spicy: false },
+          { code: '120', name: 'Duck Chow Mein', description: '', nuts: false, spicy: false }
+        ]
+      },
+      {
+        id: 'rice',
+        title: 'Rice Dishes',
+        subtitle: 'Fragrant wok-tossed fried rice dishes',
+        items: [
+          { code: '121', name: 'Singapore Fried Rice', description: '', nuts: false, spicy: true },
+          { code: '122', name: 'Special Fried Rice', description: '', nuts: false, spicy: false },
+          { code: '123', name: 'King Prawn Fried Rice', description: '', nuts: false, spicy: false },
+          { code: '124', name: 'Chicken Fried Rice', description: '', nuts: false, spicy: false },
+          { code: '125', name: 'Roast Pork Fried Rice', description: '', nuts: false, spicy: false },
+          { code: '126', name: 'Beef Fried Rice', description: '', nuts: false, spicy: false },
+          { code: '127', name: 'Young Chow Fried Rice', description: 'Shrimps, Roast Pork & Chicken', nuts: false, spicy: false },
+          { code: '128', name: 'Duck Fried Rice', description: '', nuts: false, spicy: false }
+        ]
+      },
+      {
+        id: 'sweet-sour',
+        title: 'Sweet & Sour Dishes',
+        subtitle: 'Crispy battered balls or Cantonese style fruity sweet & sour',
+        items: [
+          { code: '129', name: 'Sweet & Sour Fish Fillet', description: '', nuts: false, spicy: false },
+          { code: '130', name: 'Sweet & Sour King Prawns Cantonese Style', description: '', nuts: false, spicy: false },
+          { code: '131', name: 'Sweet & Sour King Prawn Balls', description: '', nuts: false, spicy: false },
+          { code: '132', name: 'Sweet & Sour Chicken Cantonese Style', description: '', nuts: false, spicy: false },
+          { code: '133', name: 'Sweet & Sour Chicken Balls', description: '', nuts: false, spicy: false },
+          { code: '134', name: 'Sweet & Sour Pork Cantonese Style', description: '', nuts: false, spicy: false }
+        ]
+      },
+      {
+        id: 'curry',
+        title: 'Curry Dishes',
+        subtitle: 'Served with Boiled Rice (Fried Rice instead extra)',
+        items: [
+          { code: '135', name: 'Special Curry', description: 'King Prawns, Beef & Chicken', nuts: false, spicy: true },
+          { code: '136', name: 'King Prawn Curry', description: '', nuts: false, spicy: true },
+          { code: '137', name: 'Chicken Curry', description: '', nuts: false, spicy: true },
+          { code: '138', name: 'Beef Curry', description: '', nuts: false, spicy: true },
+          { code: '139', name: 'Roast Pork Curry', description: '', nuts: false, spicy: true },
+          { code: '140', name: 'Duckling Curry', description: '', nuts: false, spicy: true },
+          { code: '141', name: 'Lamb Curry', description: '', nuts: false, spicy: true }
+        ]
+      },
+      {
+        id: 'egg-foo-young',
+        title: 'Egg Foo Young Dishes',
+        subtitle: 'Traditional Chinese style fluffy omelette dishes',
+        items: [
+          { code: '142', name: 'Special Egg Foo Young', description: '', nuts: false, spicy: false },
+          { code: '143', name: 'King Prawn Egg Foo Young', description: '', nuts: false, spicy: false },
+          { code: '144', name: 'Roast Pork Egg Foo Young', description: '', nuts: false, spicy: false },
+          { code: '145', name: 'Chicken Egg Foo Young', description: '', nuts: false, spicy: false }
+        ]
+      },
+      {
+        id: 'english',
+        title: 'English Dishes',
+        subtitle: 'Served with Chips',
+        items: [
+          { code: '146', name: 'Grilled Sirloin Steak with Onions & Mushrooms', description: '', nuts: false, spicy: false },
+          { code: '147', name: 'Chicken Omelette', description: '', nuts: false, spicy: false },
+          { code: '148', name: 'King Prawn Omelette', description: '', nuts: false, spicy: false }
+        ]
+      },
+      {
+        id: 'extras',
+        title: 'Extra Portions',
+        subtitle: 'Rice, noodles, sauces, chips, prawn crackers & sweet fritters',
+        items: [
+          { code: '149', name: 'Egg Fried Rice', description: '', nuts: false, spicy: false },
+          { code: '150', name: 'Boiled Rice', description: '', nuts: false, spicy: false },
+          { code: '151', name: 'Fried Soft Noodles with Beansprouts', description: '', nuts: false, spicy: false },
+          { code: '152', name: 'Curry Sauce', description: '', nuts: false, spicy: true },
+          { code: '153', name: 'Sweet & Sour Sauce', description: '', nuts: false, spicy: false },
+          { code: '154', name: 'Black Bean Sauce', description: '', nuts: false, spicy: false },
+          { code: '155', name: 'Barbecue Sauce', description: '', nuts: false, spicy: false },
+          { code: '156', name: 'Satay Sauce', description: '', nuts: true, spicy: true },
+          { code: '157', name: 'Mixed Vegetables', description: '', nuts: false, spicy: false },
+          { code: '158', name: 'White Mushrooms', description: '', nuts: false, spicy: false },
+          { code: '159', name: 'Beansprouts', description: '', nuts: false, spicy: false },
+          { code: '160', name: 'Bamboo Shoots & Water Chestnuts', description: '', nuts: false, spicy: false },
+          { code: '161', name: 'Fried Onions', description: '', nuts: false, spicy: false },
+          { code: '162', name: 'Stir-Fried Tomatoes', description: '', nuts: false, spicy: false },
+          { code: '163', name: 'Prawn Crackers', description: '', nuts: false, spicy: false },
+          { code: '164', name: 'Chips', description: '', nuts: false, spicy: false },
+          { code: '165', name: 'Banana Fritters with Syrup', description: '', nuts: false, spicy: false },
+          { code: '166', name: 'Pineapple Fritters with Syrup', description: '', nuts: false, spicy: false },
+          { code: '167', name: 'Apple Fritters with Syrup', description: '', nuts: false, spicy: false },
+          { code: '168', name: 'Fried Rice & Curry Sauce', description: '', nuts: false, spicy: true },
+          { code: '169', name: 'Fried Rice, Chips & Curry Sauce', description: '', nuts: false, spicy: true },
+          { code: '170', name: 'Salt & Pepper Chips', description: '', nuts: false, spicy: true }
+        ]
+      },
+      {
+        id: 'vegetarian',
+        title: 'Vegetarian Dishes',
+        subtitle: 'Dedicated plant-based & meat-free dishes (V1 – V25)',
+        items: [
+          { code: 'V1', name: 'Sweetcorn Soup', description: '', nuts: false, spicy: false },
+          { code: 'V2', name: 'Vegetarian Pancake Roll (Single)', description: '', nuts: false, spicy: false },
+          { code: 'V3', name: 'Vegetarian Yuk Sung', description: '', nuts: false, spicy: false },
+          { code: 'V4', name: 'Fried Aubergine with Black Bean Sauce', description: '', nuts: false, spicy: false },
+          { code: 'V5', name: 'Vegetarian Special', description: '', nuts: false, spicy: false },
+          { code: 'V6', name: 'Gung Po Vegetables (Slightly Sweet)', description: '', nuts: true, spicy: false },
+          { code: 'V7', name: 'Vegetables with Cashew Nuts', description: '', nuts: true, spicy: false },
+          { code: 'V8', name: 'Szechuan Vegetables', description: '', nuts: false, spicy: true },
+          { code: 'V9', name: 'Sweet & Sour Vegetables', description: '', nuts: false, spicy: false },
+          { code: 'V10', name: 'Vegetable Satay', description: '', nuts: true, spicy: true },
+          { code: 'V11', name: 'Vegetables with Black Bean Sauce', description: '', nuts: false, spicy: false },
+          { code: 'V12', name: 'Sweet & Sour Bean Curd', description: '', nuts: false, spicy: false },
+          { code: 'V13', name: 'Mushrooms with Black Bean Sauce', description: '', nuts: false, spicy: false },
+          { code: 'V14', name: 'Mushroom Egg Foo Young', description: '', nuts: false, spicy: false },
+          { code: 'V15', name: 'Mixed Vegetable Egg Foo Young', description: '', nuts: false, spicy: false },
+          { code: 'V16', name: 'Mushroom Curry (with Boiled Rice)', description: '', nuts: false, spicy: true },
+          { code: 'V17', name: 'Vegetable Curry (with Boiled Rice)', description: '', nuts: false, spicy: true },
+          { code: 'V18', name: 'Mushroom Omelette (with Chips)', description: '', nuts: false, spicy: false },
+          { code: 'V19', name: 'Mixed Vegetable Omelette (with Chips)', description: '', nuts: false, spicy: false },
+          { code: 'V20', name: 'Plain Omelette (with Chips)', description: '', nuts: false, spicy: false },
+          { code: 'V21', name: 'Mushroom Chow Mein', description: '', nuts: false, spicy: false },
+          { code: 'V22', name: 'Mixed Vegetable Chow Mein', description: '', nuts: false, spicy: false },
+          { code: 'V23', name: 'Mushroom Fried Rice', description: '', nuts: false, spicy: false },
+          { code: 'V24', name: 'Vegetarian Singapore Chow Mein', description: '', nuts: false, spicy: true },
+          { code: 'V25', name: 'Vegetarian Singapore Vermicelli (Rice Noodles)', description: '', nuts: false, spicy: true }
+        ]
+      }
+    ];
+
+    // Cart state persisted in localStorage
+    let cart = [];
+    let isCartCollapsed = false;
+    let toastTimeout = null;
+
+    function loadCart() {
+      try {
+        const saved = localStorage.getItem('vineyard_takeaway_cart_v1');
+        if (saved) {
+          cart = JSON.parse(saved);
+        }
+      } catch (e) {
+        cart = [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem('vineyard_takeaway_cart_v1', JSON.stringify(cart));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function showToast(message, icon = '✅') {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      const toastIcon = document.getElementById('toast-icon');
+
+      toastMsg.textContent = message;
+      toastIcon.textContent = icon;
+
+      toast.classList.remove('hidden');
+      // Trigger reflow for animation
+      void toast.offsetWidth;
+      toast.classList.remove('translate-y-4', 'opacity-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 300);
+      }, 2200);
+    }
+
+    function addToCart(code, name, btnEl) {
+      const existing = cart.find(item => item.code === code);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ code, name, qty: 1 });
+      }
+      saveCart();
+      renderCart();
+      updateMenuCardBadges();
+
+      // Subtle visual feedback on the clicked button
+      if (btnEl) {
+        btnEl.classList.remove('animate-pop');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('animate-pop');
+        const originalHTML = btnEl.innerHTML;
+        btnEl.classList.remove('bg-crimson-800', 'hover:bg-crimson-900');
+        btnEl.classList.add('bg-emerald-700', 'hover:bg-emerald-800');
+        btnEl.innerHTML = `<span>✓ Added</span>`;
+        setTimeout(() => {
+          btnEl.classList.remove('bg-emerald-700', 'hover:bg-emerald-800');
+          btnEl.classList.add('bg-crimson-800', 'hover:bg-crimson-900');
+          btnEl.innerHTML = originalHTML;
+        }, 650);
+      }
+
+      // Automatically expand cart if user adds an item while collapsed
+      if (isCartCollapsed) {
+        isCartCollapsed = false;
+        document.getElementById('cart-body').classList.remove('hidden');
+        document.getElementById('toggle-cart-btn').textContent = 'Hide List';
+      }
+
+      showToast(`Added #${code} ${name}`);
+    }
+
+    function updateQuantity(code, delta) {
+      const index = cart.findIndex(item => item.code === code);
+      if (index === -1) return;
+
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart();
+      renderCart();
+      updateMenuCardBadges();
+    }
+
+    function removeFromCart(code) {
+      cart = cart.filter(item => item.code !== code);
+      saveCart();
+      renderCart();
+      updateMenuCardBadges();
+    }
+
+    function clearCart() {
+      if (cart.length === 0) return;
+      cart = [];
+      saveCart();
+      renderCart();
+      updateMenuCardBadges();
+      showToast('Order list cleared', '🗑️');
+    }
+
+    function toggleCartCollapse() {
+      isCartCollapsed = !isCartCollapsed;
+      const body = document.getElementById('cart-body');
+      const btn = document.getElementById('toggle-cart-btn');
+      if (isCartCollapsed) {
+        body.classList.add('hidden');
+        btn.textContent = 'Show List';
+      } else {
+        body.classList.remove('hidden');
+        btn.textContent = 'Hide List';
+      }
+    }
+
+    function copyOrderToClipboard() {
+      if (cart.length === 0) return;
+
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const lines = [
+        'VINEYARD TAKE AWAY — ORDER LIST',
+        '-------------------------------',
+        ...cart.map(item => `${item.qty}x [${item.code}] ${item.name}`),
+        '-------------------------------',
+        `Total Dishes: ${totalCount}`
+      ];
+      const textToCopy = lines.join('\n');
+
+      // Use textarea + execCommand('copy') for universal iframe/browser compatibility
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast('Order list copied! Ready to paste or read over the phone.', '📋');
+      } catch (err) {
+        showToast('Could not copy automatically. Please select from the list.', '⚠️');
+      }
+
+      document.body.removeChild(textarea);
+    }
+
+    function renderCart() {
+      const listEl = document.getElementById('cart-items-list');
+      const emptyEl = document.getElementById('cart-empty-state');
+      const badgeEl = document.getElementById('cart-total-badge');
+      const copyBtn = document.getElementById('copy-order-btn');
+      const clearBtn = document.getElementById('clear-cart-btn');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      badgeEl.textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'}`;
+
+      if (cart.length === 0) {
+        emptyEl.classList.remove('hidden');
+        listEl.classList.add('hidden');
+        listEl.innerHTML = '';
+        copyBtn.disabled = true;
+        clearBtn.disabled = true;
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      listEl.classList.remove('hidden');
+      copyBtn.disabled = false;
+      clearBtn.disabled = false;
+
+      listEl.innerHTML = cart.map(item => `
+        <li class="flex items-center justify-between gap-3 px-3 py-2.5 hover:bg-amber-50/60 transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="inline-flex items-center justify-center min-w-[2.4rem] px-2 py-0.5 rounded-md bg-crimson-800 text-amber-100 font-bold text-xs shrink-0">
+              ${escapeHTML(item.code)}
+            </span>
+            <span class="text-xs sm:text-sm font-semibold text-stone-800 truncate">
+              ${escapeHTML(item.name)}
+            </span>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              onclick="updateQuantity('${escapeAttr(item.code)}', -1)"
+              aria-label="Decrease quantity of ${escapeAttr(item.name)}"
+              class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-amber-200 text-stone-800 font-bold text-sm flex items-center justify-center border border-stone-300 transition cursor-pointer"
+            >−</button>
+            <span class="w-7 text-center text-xs sm:text-sm font-extrabold text-crimson-900">
+              ${item.qty}
+            </span>
+            <button
+              onclick="updateQuantity('${escapeAttr(item.code)}', 1)"
+              aria-label="Increase quantity of ${escapeAttr(item.name)}"
+              class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-amber-200 text-stone-800 font-bold text-sm flex items-center justify-center border border-stone-300 transition cursor-pointer"
+            >+</button>
+            <button
+              onclick="removeFromCart('${escapeAttr(item.code)}')"
+              aria-label="Remove ${escapeAttr(item.name)} from order"
+              title="Remove item"
+              class="ml-1 w-7 h-7 rounded-lg bg-red-50 hover:bg-crimson-800 text-crimson-800 hover:text-white text-xs font-bold flex items-center justify-center border border-red-200 transition cursor-pointer"
+            >✕</button>
+          </div>
+        </li>
+      `).join('');
+    }
+
+    function updateMenuCardBadges() {
+      const qtyMap = {};
+      cart.forEach(item => {
+        qtyMap[item.code] = item.qty;
+      });
+
+      document.querySelectorAll('[data-in-cart-badge]').forEach(el => {
+        const code = el.getAttribute('data-in-cart-badge');
+        const qty = qtyMap[code] || 0;
+        if (qty > 0) {
+          el.textContent = `${qty} in order`;
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    function renderCategoryPills() {
+      const pillsContainer = document.getElementById('category-pills');
+      pillsContainer.innerHTML = MENU_DATA.map(section => `
+        <a
+          href="#section-${section.id}"
+          class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold bg-parchment-50 hover:bg-crimson-800 text-crimson-900 hover:text-amber-100 border border-amber-300 shadow-xs transition"
+        >
+          ${escapeHTML(section.title)}
+        </a>
+      `).join('');
+    }
+
+    function renderMenu(filterQuery = '') {
+      const container = document.getElementById('menu-container');
+      const noResultsBox = document.getElementById('no-results-box');
+      const countLabel = document.getElementById('search-count-label');
+      const query = filterQuery.trim().toLowerCase();
+
+      let totalVisibleItems = 0;
+      const sectionsHTML = [];
+
+      MENU_DATA.forEach(section => {
+        const matchingItems = section.items.filter(item => {
+          if (!query) return true;
+          return (
+            item.code.toLowerCase().includes(query) ||
+            item.name.toLowerCase().includes(query) ||
+            (item.description && item.description.toLowerCase().includes(query)) ||
+            section.title.toLowerCase().includes(query)
+          );
+        });
+
+        if (matchingItems.length === 0) return;
+        totalVisibleItems += matchingItems.length;
+
+        const isSetMealSection = section.id === 'set-meals';
+        const gridClasses = isSetMealSection
+          ? 'grid grid-cols-1 md:grid-cols-2 gap-4'
+          : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5';
+
+        const cardsHTML = matchingItems.map(item => {
+          const dietaryBadges = `
+            ${item.nuts ? '<span title="Contains Nuts" class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-semibold border border-amber-300">🥜 Nuts</span>' : ''}
+            ${item.spicy ? '<span title="Hot & Spicy" class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-red-100 text-crimson-800 text-[11px] font-semibold border border-red-200">🌶️ Spicy</span>' : ''}
+          `;
+
+          return `
+            <article class="bg-parchment-50 rounded-2xl border border-amber-200/90 hover:border-amber-400 p-4 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-start gap-2.5">
+                    <span class="inline-flex items-center justify-center min-w-[2.5rem] px-2 py-1 rounded-lg bg-crimson-800 text-amber-100 font-extrabold text-xs sm:text-sm tracking-wide shadow-xs shrink-0">
+                      ${escapeHTML(item.code)}
+                    </span>
+                    <h3 class="font-bold text-stone-900 text-sm sm:text-base leading-snug">
+                      ${escapeHTML(item.name)}
+                    </h3>
+                  </div>
+                </div>
+
+                ${(item.nuts || item.spicy) ? `<div class="flex flex-wrap items-center gap-1.5 mt-2 pl-12">${dietaryBadges}</div>` : ''}
+
+                ${item.description ? `
+                  <p class="text-xs sm:text-[13px] text-stone-600 leading-relaxed mt-2 pl-12">
+                    ${escapeHTML(item.description)}
+                  </p>
+                ` : ''}
+              </div>
+
+              <div class="pt-2.5 mt-auto border-t border-amber-100 flex items-center justify-between gap-2 pl-12">
+                <span data-in-cart-badge="${escapeAttr(item.code)}" class="hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+                  0 in order
+                </span>
+                <button
+                  type="button"
+                  onclick="addToCart('${escapeAttr(item.code)}', '${escapeAttr(item.name)}', this)"
+                  class="ml-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-900 active:scale-95 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+                >
+                  <span>+ Add to Cart</span>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        sectionsHTML.push(`
+          <section id="section-${section.id}" class="scroll-mt-44 sm:scroll-mt-48">
+            <div class="mb-4 pb-2 border-b-2 border-crimson-800/20 flex flex-col sm:flex-row sm:items-end justify-between gap-1">
+              <div>
+                <h2 class="font-serif text-xl sm:text-2xl font-extrabold text-crimson-900 tracking-tight">
+                  ${escapeHTML(section.title)}
+                </h2>
+                ${section.subtitle ? `<p class="text-xs sm:text-sm text-stone-600 mt-0.5">${escapeHTML(section.subtitle)}</p>` : ''}
+              </div>
+              <span class="text-xs font-semibold text-stone-500">
+                ${matchingItems.length} ${matchingItems.length === 1 ? 'dish' : 'dishes'}
+              </span>
+            </div>
+            <div class="${gridClasses}">
+              ${cardsHTML}
+            </div>
+          </section>
+        `);
+      });
+
+      if (totalVisibleItems === 0) {
+        container.innerHTML = '';
+        noResultsBox.classList.remove('hidden');
+        countLabel.textContent = '0 dishes found';
+      } else {
+        container.innerHTML = sectionsHTML.join('');
+        noResultsBox.classList.add('hidden');
+        countLabel.textContent = query ? `Showing ${totalVisibleItems} matching dishes` : `${totalVisibleItems} dishes available`;
+      }
+
+      updateMenuCardBadges();
+    }
+
+    function handleSearch() {
+      const input = document.getElementById('menu-search');
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (input.value.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderMenu(input.value);
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('menu-search');
+      input.value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderMenu('');
+      input.focus();
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '&quot;');
+    }
+
+    // Initialize application on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCart();
+      renderCategoryPills();
+      renderMenu();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
